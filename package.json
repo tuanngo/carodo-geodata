@@ -1,0 +1,13 @@
+{
+  "name": "carodo-geodata",
+  "private": true,
+  "description": "Geodata layers built from open data for the Carodo app",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "mapshaper": "0.7.101"
+  }
+}

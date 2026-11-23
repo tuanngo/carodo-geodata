@@ -1,0 +1,706 @@
+{
+  "layer": "vn-provinces",
+  "description": "Vietnam's provinces and centrally-run cities (admin level 4)",
+  "geometry": "polygon",
+  "toleranceM": 50,
+  "source": {
+    "kind": "osm-relations",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0"
+  },
+  "reviewed": "2026-11-24: 9 centrally-run cities and 25 provinces, checked against the National Assembly resolutions (Đồng Nai from 2026-04-30, Quảng Ninh from 2026-09-01, Bắc Ninh from 2026-09-20); Đà Nẵng includes Hoàng Sa (OSM 17296617), Khánh Hòa includes Trường Sa",
+  "features": [
+    {
+      "id": "VN-01",
+      "osmRelation": 1903322,
+      "wikidata": "Q36409",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Lai Châu",
+        "en": "Lai Châu"
+      },
+      "shortName": {
+        "vi": "Lai Châu",
+        "en": "Lai Châu"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369487061,
+          "lat": 22.3862104,
+          "lon": 103.4702436
+        }
+      ]
+    },
+    {
+      "id": "VN-02",
+      "osmRelation": 1903400,
+      "wikidata": "Q36446",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Lào Cai",
+        "en": "Lào Cai"
+      },
+      "shortName": {
+        "vi": "Lào Cai",
+        "en": "Lào Cai"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 13730625311,
+          "lat": 21.7220014,
+          "lon": 104.9120763
+        }
+      ]
+    },
+    {
+      "id": "VN-04",
+      "osmRelation": 1844412,
+      "wikidata": "Q36865",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Cao Bằng",
+        "en": "Cao Bằng"
+      },
+      "shortName": {
+        "vi": "Cao Bằng",
+        "en": "Cao Bằng"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 4964032715,
+          "lat": 22.6766108,
+          "lon": 106.2242013
+        }
+      ]
+    },
+    {
+      "id": "VN-05",
+      "osmRelation": 1903291,
+      "wikidata": "Q33379",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Sơn La",
+        "en": "Sơn La"
+      },
+      "shortName": {
+        "vi": "Sơn La",
+        "en": "Sơn La"
+      },
+      "adminCentres": []
+    },
+    {
+      "id": "VN-07",
+      "osmRelation": 1903418,
+      "wikidata": "Q2332060",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Tuyên Quang",
+        "en": "Tuyên Quang"
+      },
+      "shortName": {
+        "vi": "Tuyên Quang",
+        "en": "Tuyên Quang"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 11576916661,
+          "lat": 21.820195,
+          "lon": 105.19229
+        }
+      ]
+    },
+    {
+      "id": "VN-09",
+      "osmRelation": 5522596,
+      "wikidata": "Q33403",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Lạng Sơn",
+        "en": "Lạng Sơn"
+      },
+      "shortName": {
+        "vi": "Lạng Sơn",
+        "en": "Lạng Sơn"
+      },
+      "adminCentres": []
+    },
+    {
+      "id": "VN-13",
+      "osmRelation": 1902947,
+      "wikidata": "Q33396",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Quảng Ninh",
+        "en": "Quảng Ninh"
+      },
+      "shortName": {
+        "vi": "Quảng Ninh",
+        "en": "Quảng Ninh"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 12961539909,
+          "lat": 20.9454443,
+          "lon": 107.1073079
+        }
+      ]
+    },
+    {
+      "id": "VN-18",
+      "osmRelation": 1900963,
+      "wikidata": "Q36900",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Ninh Bình",
+        "en": "Ninh Bình"
+      },
+      "shortName": {
+        "vi": "Ninh Bình",
+        "en": "Ninh Bình"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369486919,
+          "lat": 20.2572484,
+          "lon": 105.9718894
+        }
+      ]
+    },
+    {
+      "id": "VN-21",
+      "osmRelation": 1898590,
+      "wikidata": "Q36512",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Thanh Hóa",
+        "en": "Thanh Hóa"
+      },
+      "shortName": {
+        "vi": "Thanh Hóa",
+        "en": "Thanh Hóa"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 13142490083,
+          "lat": 19.7996034,
+          "lon": 105.7863729
+        }
+      ]
+    },
+    {
+      "id": "VN-22",
+      "osmRelation": 1898509,
+      "wikidata": "Q36587",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Nghệ An",
+        "en": "Nghệ An"
+      },
+      "shortName": {
+        "vi": "Nghệ An",
+        "en": "Nghệ An"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 13142486094,
+          "lat": 18.6595616,
+          "lon": 105.6970309
+        }
+      ]
+    },
+    {
+      "id": "VN-23",
+      "osmRelation": 1898458,
+      "wikidata": "Q33351",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Hà Tĩnh",
+        "en": "Hà Tĩnh"
+      },
+      "shortName": {
+        "vi": "Hà Tĩnh",
+        "en": "Hà Tĩnh"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 13038682194,
+          "lat": 18.3393261,
+          "lon": 105.9028546
+        }
+      ]
+    },
+    {
+      "id": "VN-25",
+      "osmRelation": 1895630,
+      "wikidata": "Q36579",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Quảng Trị",
+        "en": "Quảng Trị"
+      },
+      "shortName": {
+        "vi": "Quảng Trị",
+        "en": "Quảng Trị"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 13037999226,
+          "lat": 16.8130511,
+          "lon": 107.098035
+        }
+      ]
+    },
+    {
+      "id": "VN-26",
+      "osmRelation": 1891483,
+      "wikidata": "Q36399",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Huế",
+        "en": "Huế"
+      },
+      "shortName": {
+        "vi": "Huế",
+        "en": "Huế"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 7273559060,
+          "lat": 16.4565258,
+          "lon": 107.5865417
+        }
+      ]
+    },
+    {
+      "id": "VN-29",
+      "osmRelation": 1890793,
+      "wikidata": "Q33304",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Quảng Ngãi",
+        "en": "Quảng Ngãi"
+      },
+      "shortName": {
+        "vi": "Quảng Ngãi",
+        "en": "Quảng Ngãi"
+      },
+      "adminCentres": []
+    },
+    {
+      "id": "VN-30",
+      "osmRelation": 1884018,
+      "wikidata": "Q36662",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Gia Lai",
+        "en": "Gia Lai"
+      },
+      "shortName": {
+        "vi": "Gia Lai",
+        "en": "Gia Lai"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369487010,
+          "lat": 13.777179,
+          "lon": 109.2263611
+        }
+      ]
+    },
+    {
+      "id": "VN-33",
+      "osmRelation": 1884034,
+      "wikidata": "Q36690",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Đắk Lắk",
+        "en": "Đắk Lắk"
+      },
+      "shortName": {
+        "vi": "Đắk Lắk",
+        "en": "Đắk Lắk"
+      },
+      "adminCentres": []
+    },
+    {
+      "id": "VN-34",
+      "osmRelation": 1887959,
+      "wikidata": "Q33369",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Khánh Hòa",
+        "en": "Khánh Hòa"
+      },
+      "shortName": {
+        "vi": "Khánh Hòa",
+        "en": "Khánh Hòa"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369487053,
+          "lat": 12.2348769,
+          "lon": 109.1941443
+        }
+      ]
+    },
+    {
+      "id": "VN-35",
+      "osmRelation": 1885367,
+      "wikidata": "Q36721",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Lâm Đồng",
+        "en": "Lâm Đồng"
+      },
+      "shortName": {
+        "vi": "Lâm Đồng",
+        "en": "Lâm Đồng"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 13898178120,
+          "lat": 11.9524083,
+          "lon": 108.4418061
+        }
+      ]
+    },
+    {
+      "id": "VN-37",
+      "osmRelation": 1898961,
+      "wikidata": "Q36608",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Tây Ninh",
+        "en": "Tây Ninh"
+      },
+      "shortName": {
+        "vi": "Tây Ninh",
+        "en": "Tây Ninh"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369487105,
+          "lat": 10.5372944,
+          "lon": 106.4085655
+        }
+      ]
+    },
+    {
+      "id": "VN-39",
+      "osmRelation": 1904421,
+      "wikidata": "Q33271",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Đồng Nai",
+        "en": "Đồng Nai"
+      },
+      "shortName": {
+        "vi": "Đồng Nai",
+        "en": "Đồng Nai"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 10297919210,
+          "lat": 10.9182878,
+          "lon": 106.8481538
+        }
+      ]
+    },
+    {
+      "id": "VN-44",
+      "osmRelation": 1875748,
+      "wikidata": "Q36592",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh An Giang",
+        "en": "An Giang"
+      },
+      "shortName": {
+        "vi": "An Giang",
+        "en": "An Giang"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369486944,
+          "lat": 10.3903537,
+          "lon": 105.4344389
+        }
+      ]
+    },
+    {
+      "id": "VN-45",
+      "osmRelation": 1875866,
+      "wikidata": "Q36676",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Đồng Tháp",
+        "en": "Đồng Tháp"
+      },
+      "shortName": {
+        "vi": "Đồng Tháp",
+        "en": "Đồng Tháp"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 12945891060,
+          "lat": 10.3585287,
+          "lon": 106.3642994
+        }
+      ]
+    },
+    {
+      "id": "VN-49",
+      "osmRelation": 1875887,
+      "wikidata": "Q7333405",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Vĩnh Long",
+        "en": "Vĩnh Long"
+      },
+      "shortName": {
+        "vi": "Vĩnh Long",
+        "en": "Vĩnh Long"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 1527965399,
+          "lat": 10.254809,
+          "lon": 105.9714673
+        },
+        {
+          "osmNode": 13158143365,
+          "lat": 10.2484009,
+          "lon": 105.9641068
+        }
+      ]
+    },
+    {
+      "id": "VN-56",
+      "osmRelation": 1902690,
+      "wikidata": "Q33408",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Bắc Ninh",
+        "en": "Bắc Ninh"
+      },
+      "shortName": {
+        "vi": "Bắc Ninh",
+        "en": "Bắc Ninh"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 1539105345,
+          "lat": 21.2758567,
+          "lon": 106.2007235
+        }
+      ]
+    },
+    {
+      "id": "VN-59",
+      "osmRelation": 1873490,
+      "wikidata": "Q33354",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Cà Mau",
+        "en": "Cà Mau"
+      },
+      "shortName": {
+        "vi": "Cà Mau",
+        "en": "Cà Mau"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369486925,
+          "lat": 9.1762003,
+          "lon": 105.1508415
+        }
+      ]
+    },
+    {
+      "id": "VN-66",
+      "osmRelation": 1901032,
+      "wikidata": "Q36235",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Hưng Yên",
+        "en": "Hưng Yên"
+      },
+      "shortName": {
+        "vi": "Hưng Yên",
+        "en": "Hưng Yên"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 13155709564,
+          "lat": 20.6625669,
+          "lon": 106.0584835
+        }
+      ]
+    },
+    {
+      "id": "VN-68",
+      "osmRelation": 1902930,
+      "wikidata": "Q36610",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Phú Thọ",
+        "en": "Phú Thọ"
+      },
+      "shortName": {
+        "vi": "Phú Thọ",
+        "en": "Phú Thọ"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369486936,
+          "lat": 21.3135478,
+          "lon": 105.3946321
+        }
+      ]
+    },
+    {
+      "id": "VN-69",
+      "osmRelation": 1902967,
+      "wikidata": "Q26575",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Thái Nguyên",
+        "en": "Thái Nguyên"
+      },
+      "shortName": {
+        "vi": "Thái Nguyên",
+        "en": "Thái Nguyên"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 7796092046,
+          "lat": 21.5873786,
+          "lon": 105.840539
+        }
+      ]
+    },
+    {
+      "id": "VN-71",
+      "osmRelation": 1903340,
+      "wikidata": "Q36955",
+      "kind": "province",
+      "name": {
+        "vi": "Tỉnh Điện Biên",
+        "en": "Điện Biên"
+      },
+      "shortName": {
+        "vi": "Điện Biên",
+        "en": "Điện Biên"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 428504674,
+          "lat": 21.3923593,
+          "lon": 103.0159895
+        }
+      ]
+    },
+    {
+      "id": "VN-CT",
+      "osmRelation": 1874283,
+      "wikidata": "Q216075",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Cần Thơ",
+        "en": "Cần Thơ"
+      },
+      "shortName": {
+        "vi": "Cần Thơ",
+        "en": "Cần Thơ"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 948325197,
+          "lat": 10.0362046,
+          "lon": 105.7872656
+        }
+      ]
+    },
+    {
+      "id": "VN-DN",
+      "osmRelation": 1891418,
+      "includeRelations": [
+        17296617
+      ],
+      "wikidata": "Q25282",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Đà Nẵng",
+        "en": "Đà Nẵng"
+      },
+      "shortName": {
+        "vi": "Đà Nẵng",
+        "en": "Đà Nẵng"
+      },
+      "adminCentres": []
+    },
+    {
+      "id": "VN-HN",
+      "osmRelation": 1903516,
+      "wikidata": "Q1858",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Hà Nội",
+        "en": "Hà Nội"
+      },
+      "shortName": {
+        "vi": "Hà Nội",
+        "en": "Hà Nội"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 74132064,
+          "lat": 21.0283334,
+          "lon": 105.854041
+        }
+      ]
+    },
+    {
+      "id": "VN-HP",
+      "osmRelation": 1902682,
+      "wikidata": "Q72818",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Hải Phòng",
+        "en": "Hải Phòng"
+      },
+      "shortName": {
+        "vi": "Hải Phòng",
+        "en": "Hải Phòng"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369493707,
+          "lat": 20.9179864,
+          "lon": 106.6748497
+        }
+      ]
+    },
+    {
+      "id": "VN-SG",
+      "osmRelation": 1973756,
+      "wikidata": "Q1854",
+      "kind": "city",
+      "name": {
+        "vi": "Thành phố Hồ Chí Minh",
+        "en": "Ho Chi Minh City"
+      },
+      "shortName": {
+        "vi": "Hồ Chí Minh",
+        "en": "Ho Chi Minh City"
+      },
+      "adminCentres": [
+        {
+          "osmNode": 369486734,
+          "lat": 10.7737261,
+          "lon": 106.7166008
+        }
+      ]
+    }
+  ]
+}

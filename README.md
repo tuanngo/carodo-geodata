@@ -1,0 +1,65 @@
+# carodo-geodata
+
+Geodata layers built from open data for [Carodo](https://carodo.app), a private drive journal for
+iPhone. The app bundles these files and matches a drive against them on the device: no request
+leaves the phone to find which province a drive crossed.
+
+## Layers
+
+| Layer | What | Source | Licence |
+|---|---|---|---|
+| `vn-provinces` | Vietnam's 34 provinces and centrally-run cities (admin level 4), after the 2025 reform and the 2026 cities (Đồng Nai, Quảng Ninh, Bắc Ninh) | OpenStreetMap relations | ODbL 1.0 |
+
+## Licence of the data
+
+`dist/vn-provinces.json` is a derived database of OpenStreetMap data, **© OpenStreetMap
+contributors**, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+(full text: [`LICENSE-ODbL.txt`](LICENSE-ODbL.txt)). Any use of it must credit OpenStreetMap
+contributors, and a database made from it, if used publicly, is offered under the ODbL as well.
+See <https://www.openstreetmap.org/copyright>.
+
+## The file format (format 1)
+
+One JSON object: a header, then `features`, one feature per line so a rebuild reads as a diff.
+
+```text
+format       1; a change that an older reader cannot read raises it
+layer        "vn-provinces"
+version      the build date, YYYY-MM-DD
+attribution  "© OpenStreetMap contributors"
+licence      "ODbL-1.0"
+toleranceM   the simplification tolerance, metres
+features[]
+  id         stable identifier, data that never changes (ISO 3166-2 for provinces: "VN-SG")
+  kind       "city" | "province"
+  name       { vi, en }  the official name ("Thành phố Hồ Chí Minh")
+  shortName  { vi, en }  without "Thành phố" / "Tỉnh" ("Hồ Chí Minh", "Ho Chi Minh City")
+  bbox       [minLon, minLat, maxLon, maxLat]
+  geometry   { type: "polygon", polygons: [polygon][ring][[lon, lat]] }
+             GeoJSON MultiPolygon order: the first ring of a polygon is its outline, the rest holes
+```
+
+Coordinates are WGS 84 degrees rounded to 1e-5 (about 1 m); geometry is simplified with
+Douglas–Peucker at `toleranceM`, shared borders kept as one line so neighbours have no gap or
+overlap. Later layers (countries, tunnels as `line`, toll stations as `point`) use the same header
+and feature shape.
+
+## Building
+
+```sh
+npm install --ignore-scripts
+node build.mjs vn-provinces            # uses cache/ when present
+node build.mjs vn-provinces --refetch  # fetches the source geometry again
+```
+
+`layers/<layer>/catalogue.json` is the reviewed list: each feature's id, OSM relation, names and
+administrative centre. The build fetches each relation's geometry (polygons.openstreetmap.fr,
+unsimplified), simplifies it with [mapshaper](https://github.com/mbloch/mapshaper) and **fails,
+writing nothing, unless** every feature has a polygon and each check point (its administrative
+centre where OSM names one, and a point inside its source polygon) falls in that feature and in no
+other.
+
+`vn-provinces` covers Vietnam's 34 provinces and centrally-run cities (admin level 4), including
+their official island districts: Đà Nẵng includes the Hoàng Sa (Paracel) islands (OSM relation
+17296617), and Khánh Hòa includes Trường Sa (Spratly). Both archipelagos are part of Vietnam's
+national territory.

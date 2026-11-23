@@ -1,0 +1,21 @@
+{
+  "layer": "vn-tolls",
+  "description": "Vietnam's named toll stations (OSM barrier=toll_booth, highway=toll_gantry), one point per station",
+  "geometry": "point",
+  "box": [102.1, 8.1, 109.5, 23.4],
+  "source": {
+    "kind": "overpass",
+    "query": "[out:json][timeout:180];area[\"ISO3166-1\"=\"VN\"][admin_level=2]->.vn;(node[\"barrier\"=\"toll_booth\"](area.vn);way[\"barrier\"=\"toll_booth\"](area.vn);node[\"highway\"=\"toll_gantry\"](area.vn););out center tags;",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0"
+  },
+  "reviewed": "2026-11-23: built from tags, no station reviewed by hand; check points below",
+  "deny": [],
+  "rename": {
+    "node/8579215313": "Trạm thu phí Dầu Giây"
+  },
+  "checks": [
+    { "what": "beside Long Phước (synthetic, 20 m off a booth)", "lon": 106.85206, "lat": 10.78568, "expectNameContains": "Long Phước" },
+    { "what": "beside Quốc lộ 51 (synthetic, 20 m off a booth)", "lon": 106.95665, "lat": 10.76531, "expectNameContains": "Quốc lộ 51" }
+  ]
+}

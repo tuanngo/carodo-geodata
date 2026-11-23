@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildLineFeatures, checkLineFeatures } from "./lib/osm.mjs";
+import { checkPointFeatures, clusterStations } from "./lib/tolls.mjs";
 
 const FORMAT = 1;
 const layer = process.argv[2];
@@ -31,6 +32,16 @@ if (catalogue.geometry === "line") {
   if (problems.length) fail(problems.join("\n"));
   const text = writeLayer(features, {});
   console.log(`dist/${layer}.json: ${features.length} features (dropped ${JSON.stringify(dropped)}), ${text.length} bytes; checks passed`);
+  process.exit(0);
+}
+if (catalogue.geometry === "point") {
+  // Toll stations: booths merged per station; checks before anything is written.
+  const elements = await overpass(catalogue.source.query, join(cacheDir, "_overpass.json"));
+  const { features, dropped } = clusterStations(elements, catalogue);
+  const problems = checkPointFeatures(features, catalogue);
+  if (problems.length) fail(problems.join("\n"));
+  const text = writeLayer(features, {});
+  console.log(`dist/${layer}.json: ${features.length} features from ${elements.length} booths (dropped ${JSON.stringify(dropped)}), ${text.length} bytes; checks passed`);
   process.exit(0);
 }
 if (catalogue.geometry !== "polygon") fail(`${layer}: unknown geometry ${catalogue.geometry}`);

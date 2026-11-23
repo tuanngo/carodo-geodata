@@ -10,6 +10,7 @@ leaves the phone to find which province a drive crossed.
 |---|---|---|---|
 | `vn-provinces` | Vietnam's 34 provinces and centrally-run cities (admin level 4), after the 2025 reform and the 2026 cities (Đồng Nai, Quảng Ninh, Bắc Ninh) | OpenStreetMap relations | ODbL 1.0 |
 | `vn-tunnels` | Vietnam's road tunnels 300 m or longer, one feature per tube (a twin-bore tunnel is two, one per direction) | OpenStreetMap ways, `tunnel=yes` on motor roads | ODbL 1.0 |
+| `vn-tolls` | Vietnam's named toll stations, one feature per station with every booth as a point | OpenStreetMap nodes and ways, `barrier=toll_booth`, `highway=toll_gantry` | ODbL 1.0 |
 
 ## Licences
 
@@ -53,6 +54,9 @@ line   (vn-tunnels)  kind "tunnel"; lengthM (metres, haversine on a 6,371,008.8 
                      oneway (a one-way tube is drawn in its direction of travel);
                      geometry { type: "line", lines: [line][[lon, lat]] }
                      id "way/<lowest OSM way id of the tube>"
+points (vn-tolls)    kind "toll"; geometry { type: "points", points: [[lon, lat]] }, every booth of the
+                     station (an interchange's two ramps included, never a circle around them)
+                     id "node/<lowest booth id>" (or "way/…" when the station has no node)
 ```
 
 One file per layer, named `<region>-<layer>`: each layer is rebuilt and versioned on its own.
@@ -65,6 +69,7 @@ npm test                               # the pure helpers in lib/
 node build.mjs vn-provinces            # uses cache/ when present
 node build.mjs vn-provinces --refetch  # fetches the source geometry again
 node build.mjs vn-tunnels --refetch    # one Overpass query (shared public service: mirrors, backoff)
+node build.mjs vn-tolls --refetch
 ```
 
 `vn-tunnels` is built from tags, not reviewed feature by feature: its catalogue holds the Overpass
@@ -73,6 +78,14 @@ ways of a tube, names it (`tunnel:name`, else `name`, else the road's `ref`; a t
 left out), keeps it from 300 m, and **fails, writing nothing, unless** every feature is named,
 every id unique, every point inside Vietnam's box, and each check point lies within 100 m of a
 feature of the expected name.
+
+`vn-tolls` is built the same way. Booths of one name (whatever its case) within 2 km are one
+station (an interchange's ramps); stations of two names whose booths stand within 60 m are one
+plaza, under the station's own name ("Trạm thu phí …") before a road's, then the name of the most
+booths. A nameless station (no name, or "Trạm thu phí" alone) is left out. The catalogue's `rename`
+fixes a name by station id where the booths disagree, `deny` drops a wrong station, and the build
+fails unless every station is inside Vietnam's box, every id unique, and each check point lies
+within 50 m of a booth of exactly one station of the expected name.
 
 `layers/<layer>/catalogue.json` is the reviewed list: each feature's id, OSM relation, names and
 administrative centre. The build fetches each relation's geometry (polygons.openstreetmap.fr,

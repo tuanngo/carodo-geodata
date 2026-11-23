@@ -6,7 +6,8 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test 'lib/*.test.mjs'"
   },
   "devDependencies": {
     "mapshaper": "0.7.101"

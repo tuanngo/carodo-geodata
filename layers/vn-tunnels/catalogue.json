@@ -1,0 +1,18 @@
+{
+  "layer": "vn-tunnels",
+  "description": "Vietnam's road tunnels (OSM tunnel=yes on motor roads), 300 m or longer, one feature per tube",
+  "geometry": "line",
+  "minLengthM": 300,
+  "box": [102.1, 8.1, 109.5, 23.4],
+  "source": {
+    "kind": "overpass",
+    "query": "[out:json][timeout:180];area[\"ISO3166-1\"=\"VN\"][admin_level=2]->.vn;way[\"tunnel\"=\"yes\"][\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)(_link)?$\"](area.vn);out body geom;",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0"
+  },
+  "reviewed": "2026-11-23: built from tags, no feature reviewed by hand; check points below",
+  "deny": [],
+  "checks": [
+    { "what": "near Hầm Núi Vung's north portal (synthetic, 50 m off)", "lon": 108.7670, "lat": 11.4074, "expectNameContains": "Núi Vung" }
+  ]
+}

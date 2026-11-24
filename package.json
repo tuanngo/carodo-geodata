@@ -1,6 +1,7 @@
 {
   "name": "carodo-geodata",
   "private": true,
+  "license": "MIT",
   "description": "Geodata layers built from open data for the Carodo app",
   "type": "module",
   "engines": { "node": ">=22" },

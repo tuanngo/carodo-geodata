@@ -10,7 +10,10 @@ leaves the phone to find which province a drive crossed.
 |---|---|---|---|
 | `vn-provinces` | Vietnam's 34 provinces and centrally-run cities (admin level 4), after the 2025 reform and the 2026 cities (Đồng Nai, Quảng Ninh, Bắc Ninh) | OpenStreetMap relations | ODbL 1.0 |
 
-## Licence of the data
+## Licences
+
+The code (`build.mjs`) is under the MIT licence ([`LICENSE`](LICENSE)). The data is not:
+
 
 `dist/vn-provinces.json` is a derived database of OpenStreetMap data, **© OpenStreetMap
 contributors**, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)

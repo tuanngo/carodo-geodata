@@ -10,7 +10,7 @@
     "attribution": "© OpenStreetMap contributors",
     "licence": "ODbL-1.0"
   },
-  "reviewed": "2026-11-23: built from tags; check points below. 2026-11-27: every tube's setting reviewed by hand from its name, tags and place (mountain: through a hill or a pass; water: under a river or the sea; urban: an underpass in a town). Not confirmed on the ground: way/148655138 (QL14, A Lưới) and way/502991281 (Đường Hòa Bình), both set mountain",
+  "reviewed": "2026-11-23: built from tags; check points below. 2026-11-27: every tube's setting reviewed by hand from its name, tags and place (mountain: through a hill or a pass; water: under a river or the sea; urban: an underpass in a town). way/148655138 (QL14, A Lưới) and way/502991281 (Đường Hòa Bình) confirmed through a mountain by the owner, 2026-11-27",
   "settings": {
     "way/1215972393": "mountain",
     "way/1215972394": "mountain",

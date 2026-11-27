@@ -9,7 +9,7 @@ leaves the phone to find which province a drive crossed.
 | Layer | What | Source | Licence |
 |---|---|---|---|
 | `vn-provinces` | Vietnam's 34 provinces and centrally-run cities (admin level 4), after the 2025 reform and the 2026 cities (Đồng Nai, Quảng Ninh, Bắc Ninh) | OpenStreetMap relations | ODbL 1.0 |
-| `vn-tunnels` | Vietnam's road tunnels 300 m or longer, one feature per tube (a twin-bore tunnel is two, one per direction) | OpenStreetMap ways, `tunnel=yes` on motor roads | ODbL 1.0 |
+| `vn-tunnels` | Vietnam's road tunnels 300 m or longer, one feature per tube (a twin-bore tunnel is two, one per direction), each with its setting (mountain, water, urban) reviewed by hand | OpenStreetMap ways, `tunnel=yes` on motor roads | ODbL 1.0 |
 | `vn-tolls` | Vietnam's named toll stations, one feature per station with every booth as a point | OpenStreetMap nodes and ways, `barrier=toll_booth`, `highway=toll_gantry` | ODbL 1.0 |
 
 ## Licences
@@ -52,6 +52,8 @@ header and feature shape; the geometry and a few fields depend on the layer:
 ```text
 line   (vn-tunnels)  kind "tunnel"; lengthM (metres, haversine on a 6,371,008.8 m radius);
                      oneway (a one-way tube is drawn in its direction of travel);
+                     setting "mountain" (through a hill or a pass) | "water" (under a river
+                     or the sea) | "urban" (an underpass in a town), reviewed by hand;
                      geometry { type: "line", lines: [line][[lon, lat]] }
                      id "way/<lowest OSM way id of the tube>"
 points (vn-tolls)    kind "toll"; geometry { type: "points", points: [[lon, lat]] }, every booth of the
@@ -72,12 +74,15 @@ node build.mjs vn-tunnels --refetch    # one Overpass query (shared public servi
 node build.mjs vn-tolls --refetch
 ```
 
-`vn-tunnels` is built from tags, not reviewed feature by feature: its catalogue holds the Overpass
-query, the minimum length, a `deny` list for a wrong feature and check points. The build joins the
+`vn-tunnels` is built from tags; only each tube's setting is reviewed by hand. Its catalogue holds
+the Overpass query, the minimum length, a `deny` list for a wrong feature, check points and
+`settings`, the reviewed setting of every tube by id. The build joins the
 ways of a tube, names it (`tunnel:name`, else `name`, else the road's `ref`; a tube with none is
 left out), keeps it from 300 m, and **fails, writing nothing, unless** every feature is named,
-every id unique, every point inside Vietnam's box, and each check point lies within 100 m of a
-feature of the expected name.
+every id unique, every point inside Vietnam's box, each check point lies within 100 m of a
+feature of the expected name, and every tube has a setting in `settings` (and `settings` names no
+tube the build left out). A refetch that brings a new tube therefore stops until someone has
+reviewed it.
 
 `vn-tolls` is built the same way. Booths of one name (whatever its case) within 2 km are one
 station (an interchange's ramps); stations of two names whose booths stand within 60 m are one
